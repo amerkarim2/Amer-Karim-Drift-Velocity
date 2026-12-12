@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-drift-velocity",
+  "version": "1.0.0",
+  "description": "How fast electrons actually drift in a wire, the current density, and how long one takes to cross a metre - an Arabic physics study tool by Amer Karim",
+  "main": "lib.js",
+  "scripts": { "test": "node --test" },
+  "keywords": ["physics", "current", "drift velocity", "electrons", "arabic", "thanawiya"],
+  "author": "Amer Karim",
+  "license": "MIT"
+}
