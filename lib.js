@@ -23,35 +23,35 @@
   function num(value, name) {
     var n = typeof value === 'string' ? Number(value) : value;
     if (typeof n !== 'number' || !isFinite(n)) {
-      throw new TypeError(name + ' must be a number');
+      throw new TypeError(name + ' لازم يكون رقم');
     }
     return n;
   }
 
   function area(diameterMm) {
-    var d = num(diameterMm, 'the wire diameter');
+    var d = num(diameterMm, 'قطر السلك');
     if (d <= 0) {
-      throw new Error('The wire diameter must be above zero');
+      throw new Error('قطر السلك لازم يكون أكبر من صفر');
     }
     if (d > 50) {
-      throw new Error('That is over 50 mm across, which is a busbar rather than a lab wire');
+      throw new Error('ده فوق 50 مم، وده قضيب تغذية مش سلك معمل');
     }
     var r = (d / 1000) / 2;
     return Math.PI * r * r;
   }
 
   function checkCurrent(current) {
-    var i = num(current, 'the current');
+    var i = num(current, 'التيار');
     if (i < 0) {
-      throw new Error('The current cannot be negative');
+      throw new Error('التيار مينفعش يكون سالب');
     }
     return i;
   }
 
   function checkDensity(n) {
-    var density = num(n, 'the number density');
+    var density = num(n, 'عدد حاملات الشحنة');
     if (density <= 0) {
-      throw new Error('The number density of charge carriers must be above zero');
+      throw new Error('عدد حاملات الشحنة لازم يكون أكبر من صفر');
     }
     return density;
   }
@@ -62,13 +62,13 @@
     var a = area(diameterMm);
     var j = i / a;
     var v = j / (density * E);
-    var distance = distanceM === undefined ? 1 : num(distanceM, 'the distance');
+    var distance = distanceM === undefined ? 1 : num(distanceM, 'المسافة');
     if (distance < 0) {
-      throw new Error('The distance cannot be negative');
+      throw new Error('المسافة مينفعش تكون سالبة');
     }
     return {
       currentA: i,
-      diameterMm: num(diameterMm, 'the wire diameter'),
+      diameterMm: num(diameterMm, 'قطر السلك'),
       numberDensity: density,
       areaM2: a,
       areaMm2: a * 1e6,
@@ -82,9 +82,9 @@
   }
 
   function fromDensity(currentDensity, n) {
-    var j = num(currentDensity, 'the current density');
+    var j = num(currentDensity, 'كثافة التيار');
     if (j < 0) {
-      throw new Error('The current density cannot be negative');
+      throw new Error('كثافة التيار مينفعش تكون سالبة');
     }
     var density = checkDensity(n);
     return {
