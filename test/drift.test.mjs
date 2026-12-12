@@ -56,14 +56,14 @@ test('a current density on its own gives the drift velocity back', () => {
 });
 
 test('the wire and the current are refused when they make no sense', () => {
-  assert.throws(() => d.area(0), /above zero/);
-  assert.throws(() => d.area(-1), /above zero/);
-  assert.throws(() => d.area(60), /busbar/);
-  assert.throws(() => d.drift(-1, 1, 8.5e28), /cannot be negative/);
-  assert.throws(() => d.drift(2, 1, 0), /above zero/);
-  assert.throws(() => d.drift(2, 1, 8.5e28, -1), /distance cannot be negative/);
-  assert.throws(() => d.drift('abc', 1, 8.5e28), /must be a number/);
-  assert.throws(() => d.fromDensity(-5, 8.5e28), /cannot be negative/);
+  assert.throws(() => d.area(0), /أكبر من صفر/);
+  assert.throws(() => d.area(-1), /أكبر من صفر/);
+  assert.throws(() => d.area(60), /قضيب تغذية/);
+  assert.throws(() => d.drift(-1, 1, 8.5e28), /مينفعش يكون سالب/);
+  assert.throws(() => d.drift(2, 1, 0), /أكبر من صفر/);
+  assert.throws(() => d.drift(2, 1, 8.5e28, -1), /المسافة مينفعش تكون سالبة/);
+  assert.throws(() => d.drift('abc', 1, 8.5e28), /لازم يكون رقم/);
+  assert.throws(() => d.fromDensity(-5, 8.5e28), /مينفعش تكون سالبة/);
 });
 
 test('the material table gives every metal at 2 A and 1 mm', () => {
