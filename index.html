@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عامر كريم · سرعة انسياق الإلكترونات في السلك</title>
+<meta name="description" content="السرعة الحقيقية لحركة الإلكترونات في السلك من شدة التيار ومساحة المقطع وعدد حاملات الشحنة، وكثافة التيار، والزمن اللي إلكترون بياخده يقطع متر.">
+<meta name="author" content="Amer Karim">
+<style>
+  :root { --ink:#4b3d57; --dim:#8d7f99; --pink:#c2648f; --lilac:#9b7ad0; --line:rgba(196,160,205,.32); --glass:rgba(255,255,255,.62); }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; color:var(--ink); line-height:1.75;
+    font-family:"Segoe UI", Tahoma, "Noto Naskh Arabic", system-ui, sans-serif;
+    background:
+      radial-gradient(760px 520px at 88% -8%, #fbe0ee 0%, rgba(251,224,238,0) 62%),
+      radial-gradient(680px 520px at 6% 12%, #e6dcfb 0%, rgba(230,220,251,0) 60%),
+      radial-gradient(900px 700px at 50% 108%, #e3f0fd 0%, rgba(227,240,253,0) 65%),
+      linear-gradient(180deg, #fffafd 0%, #f8f3fe 52%, #f4f8ff 100%);
+    background-attachment:fixed;
+  }
+  header { max-width:860px; margin:0 auto; padding:44px 20px 6px; text-align:center; }
+  h1 { margin:0 0 8px; font-size:26px; font-weight:600; }
+  h1 span { color:var(--pink); }
+  .sub { margin:0 auto; max-width:640px; color:var(--dim); font-size:14.5px; }
+  main { max-width:860px; margin:0 auto; padding:8px 20px 40px; }
+  .card {
+    background:var(--glass); border:1px solid rgba(255,255,255,.9); border-radius:22px;
+    padding:20px 22px; margin:18px 0; box-shadow:0 12px 34px rgba(150,116,176,.13);
+    backdrop-filter:blur(14px) saturate(1.15); -webkit-backdrop-filter:blur(14px) saturate(1.15);
+  }
+  .card h2 { margin:0 0 2px; font-size:18px; font-weight:600; }
+  .card p.hint { margin:0 0 14px; color:var(--dim); font-size:13.5px; }
+  input[type=number], select {
+    font-family:inherit; font-size:15px; color:var(--ink); background:rgba(255,255,255,.8);
+    border:1px solid var(--line); border-radius:14px; padding:10px 13px; width:140px;
+  }
+  input[type=number]:focus, select:focus { outline:2px solid rgba(194,100,143,.35); outline-offset:1px; }
+  .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  .ltr { direction:ltr; unicode-bidi:isolate; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .out { display:grid; gap:10px; grid-template-columns:1fr; margin-top:14px; }
+  @media (min-width:640px) { .out { grid-template-columns:1fr 1fr; } }
+  .cell { background:rgba(255,255,255,.72); border:1px solid var(--line); border-radius:14px; padding:10px 14px; }
+  .cell .k { color:var(--dim); font-size:12.5px; }
+  .cell .v { font-size:17px; color:#5d4b6b; direction:ltr; text-align:left; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .cell .v b { color:var(--pink); font-weight:600; }
+  .msg { min-height:20px; font-size:13.5px; margin-top:10px; }
+  .msg.bad { color:#c2517a; }
+  .msg.good { color:#6f8f76; }
+  table { width:100%; border-collapse:collapse; margin-top:12px; font-size:13.5px; }
+  th, td { border-bottom:1px solid rgba(196,160,205,.22); padding:8px 6px; text-align:right; }
+  th { color:var(--dim); font-weight:600; font-size:12.5px; }
+  td.num { direction:ltr; text-align:left; font-family:"Cascadia Mono", Consolas, monospace; }
+  footer { max-width:860px; margin:0 auto; padding:0 20px 44px; color:var(--dim); font-size:12.5px; text-align:center; }
+  @media (max-width:520px) { h1 { font-size:21px; } .card { padding:16px; border-radius:18px; } input[type=number] { width:115px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>عامر كريم <span>· سرعة انسياق الإلكترونات</span></h1>
+  <p class="sub">الإلكترونات في السلك بتمشي ببطء شديد، ومع كده النور بيوصل في لحظة. الصفحة دي بتحسب السرعة الحقيقية من شدة التيار ومساحة المقطع وعدد حاملات الشحنة.</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>١. من التيار إلى سرعة الانسياق</h2>
+    <p class="hint">العلاقة هي <span class="ltr">I = n A v e</span>، يعني السرعة <span class="ltr">v = I / (n A e)</span>: تيار أكبر سرعة أكبر، ومقطع أوسع سرعة أقل.</p>
+    <div class="row">
+      <label for="cur">شدة التيار (A)</label>
+      <input type="number" id="cur" value="2" min="0" step="0.1">
+      <label for="diam">قطر السلك (mm)</label>
+      <input type="number" id="diam" value="1" min="0.01" step="0.1">
+      <label for="mat">المعدن</label>
+      <select id="mat"></select>
+    </div>
+    <div class="out">
+      <div class="cell"><div class="k">سرعة الانسياق</div><div class="v" id="vOut">-</div></div>
+      <div class="cell"><div class="k">كثافة التيار</div><div class="v" id="jOut">-</div></div>
+      <div class="cell"><div class="k">مساحة المقطع</div><div class="v" id="aOut">-</div></div>
+      <div class="cell"><div class="k">زمن عبور متر واحد</div><div class="v" id="tOut">-</div></div>
+    </div>
+    <div class="msg" id="note"></div>
+  </section>
+
+  <section class="card">
+    <h2>٢. من كثافة التيار إلى السرعة</h2>
+    <p class="hint">لو عندك كثافة التيار جاهزة، السرعة بتيجي مباشرة: <span class="ltr">v = J / (n e)</span>، من غير مساحة.</p>
+    <div class="row">
+      <label for="dens">كثافة التيار (A/m²)</label>
+      <input type="number" id="dens" value="2546479" min="0" step="1000">
+      <label for="mat2">المعدن</label>
+      <select id="mat2"></select>
+    </div>
+    <div class="out">
+      <div class="cell"><div class="k">سرعة الانسياق</div><div class="v" id="v2Out">-</div></div>
+      <div class="cell"><div class="k">حاملات الشحنة في المتر</div><div class="v" id="n2Out">-</div></div>
+    </div>
+    <div class="msg" id="note2"></div>
+  </section>
+
+  <section class="card">
+    <h2>٣. مقارنة المعادن</h2>
+    <p class="hint">نفس التيار ونفس المقطع: المعدن اللي فيه حاملات شحنة أقل بتحتاج سرعة أكبر لنفس التيار. الأرقام محسوبة عند <span class="ltr">2 A</span> وقطر <span class="ltr">1 mm</span>.</p>
+    <table>
+      <thead><tr><th>المعدن</th><th>عدد الحاملات (m⁻³)</th><th>سرعة الانسياق (m/s)</th><th>زمن المتر (s)</th></tr></thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </section>
+</main>
+
+<footer>
+  كل الأرقام من <span class="ltr">lib.js</span>، نفس الملف اللي الاختبارات بتشتغل عليه · مشروع من <b>عامر كريم</b> · <span class="ltr">MIT</span>
+</footer>
+
+<script src="lib.js?v=20261212"></script>
+<script>
+(function () {
+  var cur = document.getElementById('cur');
+  var diam = document.getElementById('diam');
+  var mat = document.getElementById('mat');
+  var vOut = document.getElementById('vOut');
+  var jOut = document.getElementById('jOut');
+  var aOut = document.getElementById('aOut');
+  var tOut = document.getElementById('tOut');
+  var note = document.getElementById('note');
+  var dens = document.getElementById('dens');
+  var mat2 = document.getElementById('mat2');
+  var v2Out = document.getElementById('v2Out');
+  var n2Out = document.getElementById('n2Out');
+  var note2 = document.getElementById('note2');
+  var tableBody = document.getElementById('tableBody');
+
+  function fmt(value, digits) {
+    if (value === 0) return '0';
+    var abs = Math.abs(value);
+    if (abs >= 1e5 || abs < 1e-3) return value.toExponential(2);
+    var s = value.toPrecision(digits || 4);
+    if (s.indexOf('e') >= 0) s = String(Math.round(value));
+    if (s.indexOf('.') >= 0) s = s.replace(/0+$/, '').replace(/\.$/, '');
+    return s;
+  }
+
+  function duration(seconds) {
+    if (!isFinite(seconds)) return 'لا يتحرك';
+    if (seconds < 1) return seconds.toPrecision(3) + ' ث';
+    if (seconds < 120) return seconds.toFixed(1) + ' ث';
+    if (seconds < 7200) return (seconds / 60).toFixed(1) + ' دقيقة';
+    return (seconds / 3600).toFixed(2) + ' ساعة';
+  }
+
+  function densityOf(select) {
+    var key = select.value;
+    var found = DriftVelocity.materialList.filter(function (m) { return m.key === key; })[0];
+    return found ? found.n : DriftVelocity.materialList[0].n;
+  }
+
+  function showDrift() {
+    try {
+      var r = DriftVelocity.drift(Number(cur.value), Number(diam.value), densityOf(mat), 1);
+      vOut.innerHTML = '<b>' + fmt(r.driftVelocity, 4) + '</b> m/s';
+      jOut.innerHTML = '<b>' + fmt(r.currentDensity, 4) + '</b> A/m²';
+      aOut.innerHTML = '<b>' + fmt(r.areaMm2, 4) + '</b> mm²';
+      tOut.innerHTML = '<b>' + fmt(r.travelTimeS, 4) + '</b> s';
+      note.textContent = 'يعني الإلكترون بيقطع متر واحد في ' + duration(r.travelTimeS) +
+        '، وبطء زي ده هو الفرق بين سرعة الإلكترون نفسه وسرعة الإشارة في السلك.';
+      note.className = 'msg good';
+    } catch (err) {
+      vOut.textContent = jOut.textContent = aOut.textContent = tOut.textContent = '-';
+      note.textContent = err.message;
+      note.className = 'msg bad';
+    }
+  }
+
+  function showDensity() {
+    try {
+      var n = densityOf(mat2);
+      var r = DriftVelocity.fromDensity(Number(dens.value), n);
+      v2Out.innerHTML = '<b>' + fmt(r.driftVelocity, 4) + '</b> m/s';
+      n2Out.innerHTML = '<b>' + fmt(n, 3) + '</b> m⁻³';
+      note2.textContent = '';
+      note2.className = 'msg';
+    } catch (err) {
+      v2Out.textContent = n2Out.textContent = '-';
+      note2.textContent = err.message;
+      note2.className = 'msg bad';
+    }
+  }
+
+  function fillSelects() {
+    DriftVelocity.materialList.forEach(function (m) {
+      [mat, mat2].forEach(function (select) {
+        var option = document.createElement('option');
+        option.value = m.key;
+        option.textContent = m.label;
+        select.appendChild(option);
+      });
+    });
+    mat.value = 'copper';
+    mat2.value = 'copper';
+  }
+
+  function fillTable() {
+    tableBody.textContent = '';
+    DriftVelocity.materials().forEach(function (row) {
+      var tr = document.createElement('tr');
+      var name = document.createElement('td'); name.textContent = row.label;
+      var n = document.createElement('td'); n.className = 'num'; n.textContent = fmt(row.numberDensity, 3);
+      var v = document.createElement('td'); v.className = 'num'; v.textContent = fmt(row.driftVelocity, 4);
+      var t = document.createElement('td'); t.className = 'num'; t.textContent = row.travelTimeS.toFixed(1);
+      tr.appendChild(name); tr.appendChild(n); tr.appendChild(v); tr.appendChild(t);
+      tableBody.appendChild(tr);
+    });
+  }
+
+  cur.addEventListener('input', showDrift);
+  diam.addEventListener('input', showDrift);
+  mat.addEventListener('change', showDrift);
+  dens.addEventListener('input', showDensity);
+  mat2.addEventListener('change', showDensity);
+
+  fillSelects();
+  fillTable();
+  showDrift();
+  showDensity();
+})();
+</script>
+</body>
+</html>
